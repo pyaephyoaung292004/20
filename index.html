@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="music-box">
+            <img src="taylor.jpg" class="artist-img">
+            <div class="title">Message In Bottle</div>
+            <div class="artist">Taylor Swift</div>
+            <button id="playBtn" class="hidden-btn"><div class="play-icon"></div>
+            </button>
+        </div>
+
+       <!--hiden audio-->
+       <audio id="music" hidden>
+        <source src="Taylor_Swift_-_Message_In_A_Bottle__Lyrics_(128k).m4a" type="audio/wav">
+       </audio>
+
+
+
+    <div class="slider">
+        <div class="slides" id="slides">
+        <img src="1.jpg">
+        <img src="2.jpg">
+        <img src="3.jpg">
+        <img src="4.jpg">
+        </div>
+        <button class="btn prev" onclick="prevSlide()"><i class="fa-solid fa-less-than"></i></button>
+        <button class="btn next" onclick="nextSlide()"><i class="fa-solid fa-greater-than"></i></button>
+    </div>
+
+    
+    <div class="content">
+        <h1>ချစ်တယ် မ ရယ်</h1>
+        <p>My love, every single day with you feels like a beautiful chapter in the story of my life, and I can’t help but thank destiny for bringing you into my world. You are not only my partner but also my safe place, my best friend, and the reason I believe in true love. When I wake up, the first thought that makes me smile is you, and before I fall asleep, the last thing on my mind is still you. No matter how hard life becomes, I feel strong because I know you are standing beside me, holding my hand through every storm. I promise to keep cherishing you, loving you more deeply each day, and building a future together filled with laughter, adventures, and endless happiness. You are my heart, my forever, and my everything.</p>
+    </div>
+    </div>
+    <script>
+        const music = document.getElementById("music");
+        const playBtn = document.getElementById("playBtn");
+        let isPlaying = false;
+        playBtn.addEventListener("click", () => {
+            if (isPlaying) {
+                music.pause();
+                playBtn.innerHTML = '<div class ="play-icon"></div>';
+            } else {
+                music.play();
+                playBtn.innerHTML = '<div class ="pause-icon"><div></div><div></div></div>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+
+
+    let index = 0;
+    const slides = document.getElementById("slides");
+    const total = slides.children.length;
+
+    function showSlide(i) {
+      index = (i + total) % total;
+      slides.style.transform = `translateX(${-index * 200}px)`;
+    }
+
+    function nextSlide() {
+      showSlide(index + 1);
+    }
+
+    function prevSlide() {
+      showSlide(index - 1);
+    }
+
+    setInterval(() => {
+      nextSlide();
+    }, 3000);
+  </script>
+    </script>
+</body>
+</html>

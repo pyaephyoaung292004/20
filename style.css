@@ -1,0 +1,135 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.slider{
+    position: relative;
+    width: 195px;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-left: 43%;
+    margin-top: 5%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.slides{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+.slides img{
+    width: 600px;
+    height: 350px;
+    object-fit: cover;
+}
+.btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1db954;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.prev{
+    left: 10px;
+}
+.next{
+    right: 10px;
+}
+.music-box{
+    background: #181818;
+    margin-left: 530px;
+    margin-top: 3%;
+    align-items: center;
+    color: #fff;
+    width: 300px;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.artist-img{
+    width: 70px;
+}
+.cover{
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+.title{
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.artist{
+    font-size: 14px;
+    color: #b3b3b3;
+    margin-bottom: 20px;
+}
+.hidden-btn{
+    background: #1db954;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+.btn:hover{
+    background: #1db954;
+}
+.play-icon{
+    width: 0;
+    height: 0;
+    border-left: 15px solid #fff;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+}
+.pause-icon{
+    display: flex;
+    gap: 5px;
+}
+.pause-icon div{
+    width: 5px;
+    height: 20px;
+    background: #fff;
+}
+.content{
+    text-align: center;
+    margin-top: 50px;
+    padding: 0 20%;
+    color: #fff;
+}
+.content h1{
+    font-size: 50px;
+}
+@media (max-width: 600px) {
+    .music-box{
+    margin-left: 55px;
+}
+.slider{
+    margin-left: 26%;
+}
+.content h1{
+    font-size: 40px;
+}
+.content{
+    padding: 0 10%;
+}
+}
